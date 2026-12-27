@@ -1,0 +1,41 @@
+identity:
+  author: transcriptfeed
+  name: transcriptfeed
+  label:
+    en_US: TranscriptFeed
+    zh_Hans: TranscriptFeed
+  description:
+    en_US: Structured YouTube transcripts, batch RAG chunking, video metadata, 0-credit channel RSS, channel/playlist listings, search, and comments via TranscriptFeed REST API.
+    zh_Hans: 通过 TranscriptFeed REST API 获取结构化 YouTube 字幕、批量 RAG 分块、视频元数据、0 额度频道 RSS、频道/播放列表视频、搜索与评论。
+  icon: icon.png
+  tags:
+    - videos
+    - rag
+    - search
+    - utilities
+credentials_for_provider:
+  transcriptfeed_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: TranscriptFeed API Key
+      zh_Hans: TranscriptFeed API 密钥
+    placeholder:
+      en_US: tf_...
+      zh_Hans: tf_...
+    help:
+      en_US: Create a tf_ API key at transcriptfeed.com/dashboard/keys. New accounts receive 100 free trial credits for 90 days (no card required). Validation uses GET /v1/account (0 credits).
+      zh_Hans: 在 transcriptfeed.com/dashboard/keys 创建 tf_ API 密钥。新账户赠送 100 免费试用额度（90 天有效，无需绑卡）。密钥校验调用 GET /v1/account（0 额度）。
+    url: https://transcriptfeed.com/dashboard/keys
+tools:
+  - tools/get_transcript.yaml
+  - tools/batch_transcripts.yaml
+  - tools/get_video.yaml
+  - tools/list_channel_videos.yaml
+  - tools/get_channel_latest.yaml
+  - tools/get_playlist.yaml
+  - tools/search_videos.yaml
+  - tools/get_comments.yaml
+extra:
+  python:
+    source: provider/transcriptfeed.py

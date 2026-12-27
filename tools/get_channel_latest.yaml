@@ -1,0 +1,49 @@
+identity:
+  name: get_channel_latest
+  author: transcriptfeed
+  label:
+    en_US: "Get Channel Latest (RSS)"
+    zh_Hans: "获取频道最新视频（RSS）"
+description:
+  human:
+    en_US: "Fetch the latest 15 public uploads for a YouTube channel via Atom RSS (0 credits direct lookup) with exact UTC timestamps and Shorts detection."
+    zh_Hans: "通过 Atom RSS 获取频道最新 15 个公开视频（直接调用 0 额度），包含精确 UTC 时间戳与 Shorts 识别。"
+  llm: "Fetch the latest 15 public YouTube channel uploads via Atom RSS using GET /v1/youtube/channel/latest (0 credits direct lookup). Supports include_shorts and fresh (60s cooldown)."
+parameters:
+- name: channel
+  type: string
+  required: true
+  label:
+    en_US: "Channel ID, Handle, or URL"
+    zh_Hans: "频道 ID、@handle 或链接"
+  human_description:
+    en_US: "Channel ID (UC...), @handle, or YouTube channel URL."
+    zh_Hans: "频道 ID（UC...）、@handle 或 YouTube 频道链接。"
+  form: llm
+  llm_description: "Channel ID (UC...), @handle, or YouTube channel URL."
+- name: include_shorts
+  type: boolean
+  required: false
+  default: true
+  label:
+    en_US: "Include Shorts"
+    zh_Hans: "包含 Shorts"
+  human_description:
+    en_US: "Include YouTube Shorts entries in the returned feed."
+    zh_Hans: "在返回结果中包含 YouTube Shorts。"
+  form: llm
+  llm_description: "Whether to include YouTube Shorts entries in the feed (default true)."
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Bypass cached RSS snapshots (limited to once every 60 seconds per channel per account)."
+    zh_Hans: "跳过缓存 RSS 快照（每个账户每个频道每 60 秒限一次）。"
+  form: form
+extra:
+  python:
+    source: tools/get_channel_latest.py

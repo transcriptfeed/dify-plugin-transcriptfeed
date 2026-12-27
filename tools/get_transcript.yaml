@@ -1,0 +1,162 @@
+identity:
+  name: get_transcript
+  author: transcriptfeed
+  label:
+    en_US: "Get Transcript"
+    zh_Hans: "获取视频字幕"
+description:
+  human:
+    en_US: "Fetch a timestamped YouTube transcript in JSON, Markdown, SRT, or plain text with language fallbacks, noise stripping, chapter-aware RAG chunking, and opt-in STT fallback."
+    zh_Hans: "获取带时间戳的 YouTube 视频字幕，支持 JSON/Markdown/SRT/纯文本格式、语言回退、去噪、章节感知 RAG 分块与可选语音转写回退。"
+  llm: "Retrieve a YouTube video transcript via GET /v1/youtube/transcript. Supports format=json/markdown/srt/text, lang priority list (e.g. en,auto), strip_noise, include_timestamps (text/markdown only), chunk_tokens/overlap_tokens/include_segments for compact RAG chunks (json only), and opt-in stt_fallback."
+parameters:
+- name: video
+  type: string
+  required: true
+  label:
+    en_US: "Video ID or URL"
+    zh_Hans: "视频 ID 或链接"
+  human_description:
+    en_US: "11-character YouTube video ID or canonical YouTube URL (e.g. M7lc1UVf-VE)."
+    zh_Hans: "11 位 YouTube 视频 ID 或标准 YouTube 链接（如 M7lc1UVf-VE）。"
+  form: llm
+  llm_description: "11-character YouTube video ID or canonical YouTube URL."
+- name: lang
+  type: string
+  required: false
+  default: en
+  label:
+    en_US: "Language"
+    zh_Hans: "语言"
+  human_description:
+    en_US: "BCP-47 language code, 'auto', or comma-separated priority list (up to 5 entries, e.g. en,auto or es,en)."
+    zh_Hans: "BCP-47 语言代码、auto，或逗号分隔的优先级列表（最多 5 项，如 en,auto）。"
+  form: llm
+  llm_description: "BCP-47 language code, 'auto', or comma-separated fallback list (up to 5 entries, e.g. en,auto)."
+- name: format
+  type: select
+  required: false
+  default: json
+  options:
+  - value: json
+    label:
+      en_US: json
+      zh_Hans: json
+  - value: markdown
+    label:
+      en_US: markdown
+      zh_Hans: markdown
+  - value: srt
+    label:
+      en_US: srt
+      zh_Hans: srt
+  - value: text
+    label:
+      en_US: text
+      zh_Hans: text
+  label:
+    en_US: "Format"
+    zh_Hans: "输出格式"
+  human_description:
+    en_US: "Output format: json, markdown, srt, or text."
+    zh_Hans: "输出格式：json、markdown、srt 或 text。"
+  form: llm
+  llm_description: "Output format: json, markdown, srt, or text."
+- name: strip_noise
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Strip Noise Cues"
+    zh_Hans: "移除非语音提示"
+  human_description:
+    en_US: "Remove bracketed non-speech cues such as [Music] and [Applause] before formatting or chunking."
+    zh_Hans: "在格式化或分块前移除 [Music]、[Applause] 等括号非语音提示。"
+  form: llm
+  llm_description: "Set true to strip bracketed non-speech cues such as [Music] and [Applause]."
+- name: include_timestamps
+  type: select
+  required: false
+  default: default
+  options:
+  - value: default
+    label:
+      en_US: default
+      zh_Hans: 默认
+  - value: "true"
+    label:
+      en_US: "true"
+      zh_Hans: "true"
+  - value: "false"
+    label:
+      en_US: "false"
+      zh_Hans: "false"
+  label:
+    en_US: "Include Timestamps"
+    zh_Hans: "包含时间戳"
+  human_description:
+    en_US: "Include timestamps in text (default false) or markdown (default true). Leave as 'default' for json and srt."
+    zh_Hans: "在 text（默认 false）或 markdown（默认 true）中包含时间戳；json 和 srt 请保持 default。"
+  form: form
+- name: chunk_tokens
+  type: number
+  required: false
+  min: 64
+  max: 4096
+  label:
+    en_US: "Chunk Tokens"
+    zh_Hans: "分块 Token 数"
+  human_description:
+    en_US: "Target approximate tokens per chapter-aware RAG chunk (64 to 4096; json format only)."
+    zh_Hans: "每个章节感知 RAG 分块的目标近似 token 数（64 到 4096；仅限 json 格式）。"
+  form: llm
+  llm_description: "Optional target approximate tokens per chapter-aware RAG chunk (64 to 4096; json format only)."
+- name: overlap_tokens
+  type: number
+  required: false
+  min: 0
+  max: 512
+  label:
+    en_US: "Overlap Tokens"
+    zh_Hans: "重叠 Token 数"
+  human_description:
+    en_US: "Approximate token overlap between consecutive chunks (0 to 512; requires chunk_tokens and 2 * overlap_tokens < chunk_tokens)."
+    zh_Hans: "相邻分块的重叠 token 数（0 到 512；需设置 chunk_tokens 且 2 * overlap_tokens < chunk_tokens）。"
+  form: llm
+  llm_description: "Optional token overlap between consecutive chunks (0 to 512; requires chunk_tokens and 2 * overlap_tokens < chunk_tokens)."
+- name: include_segments
+  type: boolean
+  required: false
+  default: true
+  label:
+    en_US: "Include Raw Segments"
+    zh_Hans: "包含原始片段"
+  human_description:
+    en_US: "Include raw cue segments in json responses. Set false only with format=json and chunk_tokens for compact chunks."
+    zh_Hans: "在 json 响应中包含原始字幕片段；仅在 format=json 且设置了 chunk_tokens 时可设为 false。"
+  form: form
+- name: stt_fallback
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "STT Fallback"
+    zh_Hans: "语音转写回退"
+  human_description:
+    en_US: "Opt into AI speech-to-text transcription when captions are unavailable (paid packs only; 6 cr/min, 10s min; requires a single explicit language code)."
+    zh_Hans: "无字幕时启用 AI 语音转写（仅限付费包；6 额度/分钟，最低 10 秒；需指定单个明确语言代码）。"
+  form: form
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Request live extraction and skip cached snapshots (cached hits cost 0.5 credits vs 1 credit live)."
+    zh_Hans: "跳过缓存实时提取（命中缓存 0.5 额度，实时提取 1 额度）。"
+  form: form
+extra:
+  python:
+    source: tools/get_transcript.py

@@ -1,0 +1,112 @@
+identity:
+  name: list_channel_videos
+  author: transcriptfeed
+  label:
+    en_US: "List Channel Videos"
+    zh_Hans: "列出频道视频"
+description:
+  human:
+    en_US: "List paginated public uploads from a YouTube channel across videos, shorts, or streams tabs with latest, popular, or oldest sort."
+    zh_Hans: "分页列出公开 YouTube 频道的 videos、shorts 或 streams 标签页视频，支持按最新、热门或最早排序。"
+  llm: "List paginated public videos for a YouTube channel via GET /v1/youtube/channel/videos with tab (videos/shorts/streams), sort (latest/popular/oldest), cursor, and limit (1-50)."
+parameters:
+- name: channel
+  type: string
+  required: true
+  label:
+    en_US: "Channel ID, Handle, or URL"
+    zh_Hans: "频道 ID、@handle 或链接"
+  human_description:
+    en_US: "Channel ID (UC...), @handle, or YouTube channel URL."
+    zh_Hans: "频道 ID（UC...）、@handle 或 YouTube 频道链接。"
+  form: llm
+  llm_description: "Channel ID (UC...), @handle, or YouTube channel URL."
+- name: tab
+  type: select
+  required: false
+  default: videos
+  options:
+  - value: videos
+    label:
+      en_US: videos
+      zh_Hans: videos
+  - value: shorts
+    label:
+      en_US: shorts
+      zh_Hans: shorts
+  - value: streams
+    label:
+      en_US: streams
+      zh_Hans: streams
+  label:
+    en_US: "Tab"
+    zh_Hans: "标签页"
+  human_description:
+    en_US: "Channel content tab: videos, shorts, or streams."
+    zh_Hans: "频道内容标签页：videos、shorts 或 streams。"
+  form: llm
+  llm_description: "Channel content tab: videos, shorts, or streams."
+- name: sort
+  type: select
+  required: false
+  default: latest
+  options:
+  - value: latest
+    label:
+      en_US: latest
+      zh_Hans: latest
+  - value: popular
+    label:
+      en_US: popular
+      zh_Hans: popular
+  - value: oldest
+    label:
+      en_US: oldest
+      zh_Hans: oldest
+  label:
+    en_US: "Sort"
+    zh_Hans: "排序方式"
+  human_description:
+    en_US: "Sort order: latest, popular, or oldest."
+    zh_Hans: "排序方式：latest、popular 或 oldest。"
+  form: llm
+  llm_description: "Sort order: latest, popular, or oldest."
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: "Cursor"
+    zh_Hans: "分页游标"
+  human_description:
+    en_US: "Opaque pagination cursor returned by a previous page."
+    zh_Hans: "上一页返回的分页游标。"
+  form: llm
+  llm_description: "Opaque pagination cursor returned by a previous page. Omit for page 1."
+- name: limit
+  type: number
+  required: false
+  default: 25
+  min: 1
+  max: 50
+  label:
+    en_US: "Limit"
+    zh_Hans: "每页数量"
+  human_description:
+    en_US: "Maximum items per page (1 to 50)."
+    zh_Hans: "每页最大返回条数（1 到 50）。"
+  form: llm
+  llm_description: "Maximum items per page (1 to 50; default 25)."
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Request live listing and skip cached snapshots."
+    zh_Hans: "跳过缓存实时获取列表。"
+  form: form
+extra:
+  python:
+    source: tools/list_channel_videos.py

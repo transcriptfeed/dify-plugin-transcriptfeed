@@ -1,0 +1,62 @@
+identity:
+  name: get_playlist
+  author: transcriptfeed
+  label:
+    en_US: "Get Playlist Videos"
+    zh_Hans: "获取播放列表视频"
+description:
+  human:
+    en_US: "Fetch paginated public videos from a YouTube playlist ID or URL."
+    zh_Hans: "根据 YouTube 播放列表 ID 或链接分页获取公开视频。"
+  llm: "Fetch paginated public videos from a YouTube playlist via GET /v1/youtube/playlist with cursor and limit (1-100)."
+parameters:
+- name: playlist
+  type: string
+  required: true
+  label:
+    en_US: "Playlist ID or URL"
+    zh_Hans: "播放列表 ID 或链接"
+  human_description:
+    en_US: "YouTube playlist ID or URL containing a list parameter."
+    zh_Hans: "YouTube 播放列表 ID 或包含 list 参数的链接。"
+  form: llm
+  llm_description: "YouTube playlist ID or URL containing a list parameter."
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: "Cursor"
+    zh_Hans: "分页游标"
+  human_description:
+    en_US: "Opaque pagination cursor returned by a previous page."
+    zh_Hans: "上一页返回的分页游标。"
+  form: llm
+  llm_description: "Opaque pagination cursor returned by a previous page. Omit for page 1."
+- name: limit
+  type: number
+  required: false
+  default: 50
+  min: 1
+  max: 100
+  label:
+    en_US: "Limit"
+    zh_Hans: "每页数量"
+  human_description:
+    en_US: "Maximum items per page (1 to 100)."
+    zh_Hans: "每页最大返回条数（1 到 100）。"
+  form: llm
+  llm_description: "Maximum items per page (1 to 100; default 50)."
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Request live playlist items and skip cached page 1 snapshots."
+    zh_Hans: "跳过首页缓存实时获取播放列表视频。"
+  form: form
+extra:
+  python:
+    source: tools/get_playlist.py

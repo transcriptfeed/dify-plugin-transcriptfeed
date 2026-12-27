@@ -1,0 +1,36 @@
+version: 0.1.0
+type: plugin
+author: transcriptfeed
+name: transcriptfeed
+label:
+  en_US: TranscriptFeed
+  zh_Hans: TranscriptFeed YouTube 字幕
+description:
+  en_US: Extract YouTube transcripts with chapter-aware RAG chunking, batch extraction, video metadata, 0-credit channel RSS, channel/playlist listings, filtered search, and comments.
+  zh_Hans: 提取 YouTube 字幕（支持章节感知 RAG 分块与批量提取）、视频元数据、0 额度频道 RSS、频道/播放列表视频、筛选搜索与评论。
+icon: icon.png
+created_at: "2026-12-27T00:00:00Z"
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/transcriptfeed.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+privacy: PRIVACY.md
+repo: https://github.com/transcriptfeed/dify-plugin-transcriptfeed
+contact: support@transcriptfeed.com
+tags:
+  - videos
+  - rag
+  - search
+  - utilities

@@ -1,0 +1,170 @@
+identity:
+  name: search_videos
+  author: transcriptfeed
+  label:
+    en_US: "Search Videos"
+    zh_Hans: "搜索视频"
+description:
+  human:
+    en_US: "Search public YouTube videos and Shorts by keyword with sort, upload date, duration, and type filters."
+    zh_Hans: "按关键词搜索公开 YouTube 视频与 Shorts，支持排序、上传时间、时长与类型筛选。"
+  llm: "Search public YouTube videos and Shorts via GET /v1/youtube/search with filters for type (video/shorts), sort (relevance/views), upload_date (hour/today/week/month/year), duration (short/medium/long), cursor, and limit (1-25)."
+parameters:
+- name: q
+  type: string
+  required: true
+  label:
+    en_US: "Query"
+    zh_Hans: "搜索关键词"
+  human_description:
+    en_US: "Search keyword or phrase."
+    zh_Hans: "搜索关键词或短语。"
+  form: llm
+  llm_description: "Search keyword or phrase."
+- name: type
+  type: select
+  required: false
+  default: video
+  options:
+  - value: video
+    label:
+      en_US: video
+      zh_Hans: video
+  - value: shorts
+    label:
+      en_US: shorts
+      zh_Hans: shorts
+  label:
+    en_US: "Result Type"
+    zh_Hans: "结果类型"
+  human_description:
+    en_US: "Result type filter: video or shorts."
+    zh_Hans: "结果类型筛选：video 或 shorts。"
+  form: llm
+  llm_description: "Result type filter: video or shorts."
+- name: sort
+  type: select
+  required: false
+  default: relevance
+  options:
+  - value: relevance
+    label:
+      en_US: relevance
+      zh_Hans: relevance
+  - value: views
+    label:
+      en_US: views
+      zh_Hans: views
+  label:
+    en_US: "Sort"
+    zh_Hans: "排序方式"
+  human_description:
+    en_US: "Sort order: relevance or views."
+    zh_Hans: "排序方式：relevance 或 views。"
+  form: llm
+  llm_description: "Sort order: relevance or views."
+- name: upload_date
+  type: select
+  required: false
+  default: any
+  options:
+  - value: any
+    label:
+      en_US: any
+      zh_Hans: 不限
+  - value: hour
+    label:
+      en_US: hour
+      zh_Hans: hour
+  - value: today
+    label:
+      en_US: today
+      zh_Hans: today
+  - value: week
+    label:
+      en_US: week
+      zh_Hans: week
+  - value: month
+    label:
+      en_US: month
+      zh_Hans: month
+  - value: year
+    label:
+      en_US: year
+      zh_Hans: year
+  label:
+    en_US: "Upload Date"
+    zh_Hans: "上传时间"
+  human_description:
+    en_US: "Upload recency filter: hour, today, week, month, or year."
+    zh_Hans: "上传时间筛选：hour、today、week、month 或 year。"
+  form: llm
+  llm_description: "Optional upload recency filter: hour, today, week, month, year, or 'any' to omit."
+- name: duration
+  type: select
+  required: false
+  default: any
+  options:
+  - value: any
+    label:
+      en_US: any
+      zh_Hans: 不限
+  - value: short
+    label:
+      en_US: short (<3m)
+      zh_Hans: short (<3m)
+  - value: medium
+    label:
+      en_US: medium (3-20m)
+      zh_Hans: medium (3-20m)
+  - value: long
+    label:
+      en_US: long (>20m)
+      zh_Hans: long (>20m)
+  label:
+    en_US: "Duration"
+    zh_Hans: "视频时长"
+  human_description:
+    en_US: "Video duration filter: short (<3m), medium (3-20m), or long (>20m)."
+    zh_Hans: "视频时长筛选：short (<3m)、medium (3-20m) 或 long (>20m)。"
+  form: llm
+  llm_description: "Optional video duration filter: short (<3m), medium (3-20m), long (>20m), or 'any' to omit."
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: "Cursor"
+    zh_Hans: "分页游标"
+  human_description:
+    en_US: "Opaque pagination cursor returned by a previous page."
+    zh_Hans: "上一页返回的分页游标。"
+  form: llm
+  llm_description: "Opaque pagination cursor returned by a previous page. Omit for page 1."
+- name: limit
+  type: number
+  required: false
+  default: 20
+  min: 1
+  max: 25
+  label:
+    en_US: "Limit"
+    zh_Hans: "每页数量"
+  human_description:
+    en_US: "Maximum items per page (1 to 25)."
+    zh_Hans: "每页最大返回条数（1 到 25）。"
+  form: llm
+  llm_description: "Maximum items per page (1 to 25; default 20)."
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Request live search results and skip cached snapshots."
+    zh_Hans: "跳过缓存实时搜索。"
+  form: form
+extra:
+  python:
+    source: tools/search_videos.py

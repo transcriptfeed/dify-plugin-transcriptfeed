@@ -1,0 +1,37 @@
+identity:
+  name: get_video
+  author: transcriptfeed
+  label:
+    en_US: "Get Video Metadata"
+    zh_Hans: "获取视频元数据"
+description:
+  human:
+    en_US: "Fetch public YouTube video metadata including title, channel, publish date, duration, view count, chapters, and caption languages."
+    zh_Hans: "获取公开 YouTube 视频元数据：标题、频道、发布时间、时长、播放量、章节与可用字幕语言。"
+  llm: "Fetch public YouTube video metadata (title, channel, publish date, duration, view count, chapters, available caption languages) via GET /v1/youtube/video."
+parameters:
+- name: video
+  type: string
+  required: true
+  label:
+    en_US: "Video ID or URL"
+    zh_Hans: "视频 ID 或链接"
+  human_description:
+    en_US: "11-character YouTube video ID or canonical YouTube URL."
+    zh_Hans: "11 位 YouTube 视频 ID 或标准 YouTube 链接。"
+  form: llm
+  llm_description: "11-character YouTube video ID or canonical YouTube URL."
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Request live metadata and skip cached snapshots."
+    zh_Hans: "跳过缓存实时获取元数据。"
+  form: form
+extra:
+  python:
+    source: tools/get_video.py
