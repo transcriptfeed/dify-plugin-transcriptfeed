@@ -21,7 +21,7 @@ Every tool supports `fresh` (boolean) to bypass cached snapshots. `get_transcrip
 
 ## Setup & Authentication
 
-1. Install **TranscriptFeed** from Dify Marketplace (or upload the `.difypkg` in Dify Studio -> Plugins).
+1. Install **TranscriptFeed** from the [Dify Marketplace](https://marketplace.dify.ai/plugin/transcriptfeed/transcriptfeed) (or upload the `.difypkg` in Dify Studio -> Plugins).
 2. Create an account at [transcriptfeed.com/sign-up](https://transcriptfeed.com/sign-up) and generate a `tf_...` API key in [Dashboard -> Keys](https://transcriptfeed.com/dashboard/keys). New accounts receive **100 free trial credits for 90 days** (no credit card required).
 3. Open **Authorize** on the TranscriptFeed plugin in Dify and paste your `tf_...` API key.
 4. Dify validates the key against **`GET https://transcriptfeed.com/v1/account`**, which costs **0 credits**.
@@ -39,6 +39,7 @@ Outbound HTTPS access from the Dify plugin runtime to `https://transcriptfeed.co
 
 ## Links
 
+- Dify Marketplace: https://marketplace.dify.ai/plugin/transcriptfeed/transcriptfeed
 - Website: https://transcriptfeed.com
 - Documentation: https://transcriptfeed.com/docs
 - Pricing: https://transcriptfeed.com/pricing
